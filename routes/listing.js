@@ -32,6 +32,7 @@ router.get("/new", (req,res)=>{
 router.post("/",validationListing, wrapAsync(async (req,res,next)=>{
     const newListing= new Listing(req.body.listing);
     await newListing.save();
+    req.session.flash={success: "New Listing Created!"};
     res.redirect("/listings");
 }));
 
@@ -41,6 +42,12 @@ router.get("/:id/edit", wrapAsync( async (req,res,next)=>{
     
     let {id}=req.params;
     let listing=await Listing.findById(id);
+    if(!listing){
+        req.session.flash={
+            error: "Listing you requested for does not exits"
+        }
+        return res.redirect("/listings");
+    }
     res.render("./listings/edit.ejs",{listing});
 
     })
@@ -49,6 +56,7 @@ router.get("/:id/edit", wrapAsync( async (req,res,next)=>{
 router.put("/:id", validationListing, wrapAsync(async (req,res)=>{
     let {id}=req.params;
     await Listing.findByIdAndUpdate(id, {...req.body.listing});
+    req.session.flash={success: "Listing edited!"};
     res.redirect(`/listings/${id}`);
 }));
 
@@ -57,6 +65,7 @@ router.put("/:id", validationListing, wrapAsync(async (req,res)=>{
 router.delete("/:id", wrapAsync(async (req,res)=>{
     let {id}= req.params;
     await Listing.findByIdAndDelete(id);
+    req.session.flash={success: "Listing Deleted!"};
     res.redirect("/listings");
 }));
 
@@ -65,6 +74,12 @@ router.delete("/:id", wrapAsync(async (req,res)=>{
 router.get("/:id", wrapAsync(async(req,res)=>{
     let {id}= req.params;
     let listing= await Listing.findById(id).populate("reviews");
+    if(!listing){
+        req.session.flash={
+            error: "Listing you requested for does not exits"
+        }
+        return res.redirect("/listings");
+    }
     res.render("./listings/show.ejs", {listing});
 }));
 

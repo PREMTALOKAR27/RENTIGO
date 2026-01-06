@@ -4,6 +4,7 @@ const path= require("path");
 const methodOverride=require("method-override");
 const ejsMate= require("ejs-mate");
 const ExpressError=require("./utils/ExpressError.js");
+const session= require('express-session');
 
 
 const listings= require("./routes/listing.js");
@@ -16,6 +17,7 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
+
 // create connection with mongodb
 const mongoose= require("mongoose");
 main().then(()=>{console.log("connected successfuly")})
@@ -27,10 +29,31 @@ async function main(){
 
 
 
+const sessionOptions= {
+    secret: "mysupersecret",
+    resave: false,
+    saveUninitialized: true,
+    cookie: {
+        expires: Date.now() + 7 * 24  * 60 * 60 * 1000,
+        //                  days,hr, min , sec , milisec = it is stored for 7 days
+        maxAge: 7 * 24  * 60 * 60 * 1000,
+        httpOnly: true
+    }
+};
+
+app.use(session(sessionOptions));
+
+
 
 // root route
 app.get("/",(req,res)=>{
     res.send("Welcome to root page");
+});
+
+app.use((req,res,next)=>{
+    res.locals.flash = req.session.flash || {};
+    delete req.session.flash;
+    next();
 });
 
 app.use("/listings", listings);
