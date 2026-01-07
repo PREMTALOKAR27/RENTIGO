@@ -61,6 +61,8 @@ app.get("/",(req,res)=>{
 app.use((req,res,next)=>{
     res.locals.flash = req.session.flash || {};
     delete req.session.flash;
+
+    res.locals.currUser=req.user;
     next();
 });
 

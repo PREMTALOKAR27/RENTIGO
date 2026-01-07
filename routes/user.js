@@ -3,40 +3,45 @@ const router= express.Router();
 const User= require("../models/user.js");
 const wrapAsync = require('../utils/wrapAsync.js');
 const passport= require("passport");
+const { saveRedirectUrl } = require('../middleware.js');
 
-//signup form route
+//signup  route
 router.get("/signup", (req,res)=>{
     res.render("users/signup.ejs");
 });
 
-// sing up route
+
 router.post("/signup",wrapAsync( async (req,res)=>{
     try{
         let {username,email,password}= req.body;
         const newUser={username,email};
         const registerUser=await User.register(newUser,password);
-        req.session.flash={
+
+        req.logIn(registerUser, (err)=>{
+          req.session.flash={
             success: "Welcome to wanderlust!"
-        };
+          };
+          res.redirect("/listings");   
+        })
+
         console.log(registerUser);
-        res.redirect("/listings");        
     }
     catch(err){
         req.session.flash={
             error: err.message
         }
-        res.redirect("/singup");
+        res.redirect("/signup");
     }
 
 }));
 
 
-// login form route
+// login route
 router.get("/login", (req,res)=>{
     res.render("users/login.ejs");
 }); 
 
-router.post("/login", (req, res,next) => {
+router.post("/login",saveRedirectUrl, (req, res,next) => {
   passport.authenticate("local", (err,user, info) => {
     if (!user) {
       req.session.flash={
@@ -45,14 +50,33 @@ router.post("/login", (req, res,next) => {
       return res.redirect("/login");
     }
 
-    req.logIn(user, () => {
+    req.logIn(user, (err) => {
+      if (err) return next(err);
+
       req.session.flash={
-        success:"welcome back to wanderlust !"
+      success:"welcome back to wanderlust !"
       }
-      res.redirect("/listings");
+
+      let redirectUrl= res.locals.redirectUrl || "/listings";
+      return res.redirect(redirectUrl);
     });
+   
+    
   })(req,res,next);
 });
 
+
+
+//logout route
+router.get("/logout",(req,res,next)=>{
+  req.logout((err)=>{
+    if(err) return next(err);
+
+    req.session.flash={
+      success: "you are logged out !"
+    }
+    res.redirect("/listings");
+  });
+});
 
 module.exports= router;

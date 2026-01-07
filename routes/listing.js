@@ -1,20 +1,10 @@
 const express= require("express");
 const router= express.Router();
 const wrapAsync= require("../utils/wrapAsync.js");
-const ExpressError=require("../utils/ExpressError.js");
 const Listing= require("../models/listing.js");
-const {listingSchema}= require("../schema.js");
+const {isLoggedIn, isOwner,validationListing}= require("../middleware.js");
 
-const validationListing = (req,res,next)=>{
-    let {error}= listingSchema.validate(req.body);
-    if(error){
-        let errMsg= error.details.map((el)=> el.message).join(",");
-        throw new ExpressError(400, errMsg);
-    }
-    else{
-        next();
-    }
-};
+
 
 
 //view all listing (index route)
@@ -25,12 +15,13 @@ router.get("/", wrapAsync( async (req,res)=>{
 
 
 //add new listing (new route) 
-router.get("/new", (req,res)=>{
+router.get("/new",isLoggedIn, (req,res)=>{
     res.render("./listings/new.ejs");
 });
 //create route
-router.post("/",validationListing, wrapAsync(async (req,res,next)=>{
+router.post("/",isLoggedIn,validationListing, wrapAsync(async (req,res,next)=>{
     const newListing= new Listing(req.body.listing);
+    newListing.owner=req.user._id;
     await newListing.save();
     req.session.flash={success: "New Listing Created!"};
     res.redirect("/listings");
@@ -38,7 +29,7 @@ router.post("/",validationListing, wrapAsync(async (req,res,next)=>{
 
 
 //Edit route
-router.get("/:id/edit", wrapAsync( async (req,res,next)=>{
+router.get("/:id/edit",isLoggedIn,isOwner, wrapAsync( async (req,res,next)=>{
     
     let {id}=req.params;
     let listing=await Listing.findById(id);
@@ -53,7 +44,7 @@ router.get("/:id/edit", wrapAsync( async (req,res,next)=>{
     })
 );
 
-router.put("/:id", validationListing, wrapAsync(async (req,res)=>{
+router.put("/:id",isLoggedIn,isOwner, validationListing, wrapAsync(async (req,res)=>{
     let {id}=req.params;
     await Listing.findByIdAndUpdate(id, {...req.body.listing});
     req.session.flash={success: "Listing edited!"};
@@ -62,7 +53,7 @@ router.put("/:id", validationListing, wrapAsync(async (req,res)=>{
 
 
 // DELETE route
-router.delete("/:id", wrapAsync(async (req,res)=>{
+router.delete("/:id",isLoggedIn,isOwner, wrapAsync(async (req,res)=>{
     let {id}= req.params;
     await Listing.findByIdAndDelete(id);
     req.session.flash={success: "Listing Deleted!"};
@@ -73,7 +64,9 @@ router.delete("/:id", wrapAsync(async (req,res)=>{
 // view specific listing (show route)
 router.get("/:id", wrapAsync(async(req,res)=>{
     let {id}= req.params;
-    let listing= await Listing.findById(id).populate("reviews");
+    let listing= await Listing.findById(id)
+    .populate({path: "reviews", populate: { path:"author"}})
+    .populate("owner");
     if(!listing){
         req.session.flash={
             error: "Listing you requested for does not exits"

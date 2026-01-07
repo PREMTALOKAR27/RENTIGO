@@ -135,6 +135,7 @@ body{
 }
 
 .show-card{
-    padding-left: 0;
-    padding-right: 0;
+    border: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
 }
