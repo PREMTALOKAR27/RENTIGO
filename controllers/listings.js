@@ -10,8 +10,14 @@ module.exports.renderNewForm= (req,res)=>{
 };
 
 module.exports.createListing= async (req,res,next)=>{
+    
+    let url=req.file.path;
+    let filename=req.file.filename;
+
     const newListing= new Listing(req.body.listing);
     newListing.owner=req.user._id;
+    newListing.image={url,filename};   
+    
     await newListing.save();
     req.session.flash={success: "New Listing Created!"};
     res.redirect("/listings");
@@ -27,13 +33,24 @@ module.exports.renderEditForm= async (req,res,next)=>{
         }
         return res.redirect("/listings");
     }
+
     res.render("./listings/edit.ejs",{listing});
 
 };
 
 module.exports.editListing=async (req,res)=>{
     let {id}=req.params;
-    await Listing.findByIdAndUpdate(id, {...req.body.listing});
+
+    let listing= await Listing.findByIdAndUpdate(id, {...req.body.listing});
+
+    // update only when image is edited
+    if (typeof req.file !=="undefined") {
+        let url= req.file.path;
+        let filename= req.file.filename;
+        listing.image= {url,filename};
+
+        await listing.save();
+    }
     req.session.flash={success: "Listing edited!"};
     res.redirect(`/listings/${id}`);
 };
