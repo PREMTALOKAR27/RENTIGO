@@ -15,9 +15,11 @@ const LocalStrategy= require("passport-local");
 const User= require("./models/user.js");
 
 
+
 const listingsRouter= require("./routes/listing.js");
 const reviewsRouter= require("./routes/review.js");
 const userRouter= require("./routes/user.js");
+const legalRouter=require("./routes/legal.js");
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname,"views"));
@@ -70,6 +72,7 @@ app.use((req,res,next)=>{
 app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewsRouter);
 app.use("/", userRouter);
+app.use("/",legalRouter);
 
 
 // handle all unmatch route 
@@ -82,6 +85,7 @@ app.use((err,req,res,next)=>{
     let {statusCode=500,message="something went wrong!"}=err;
     res.status(statusCode).render("error.ejs",{message,statusCode});
 });
+
 
 // listen 
 app.listen(8080, ()=>{
