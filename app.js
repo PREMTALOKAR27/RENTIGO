@@ -58,10 +58,6 @@ passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
-// root route
-app.get("/",(req,res)=>{
-    res.send("Welcome to root page");
-});
 
 app.use((req,res,next)=>{
     res.locals.flash = req.session.flash || {};
