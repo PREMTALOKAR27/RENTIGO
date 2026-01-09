@@ -30,6 +30,11 @@ const listingSchema= new Schema({
         type: String
     },
 
+    coordinates: {
+        latitude: Number,
+        longitude: Number
+    },
+
     reviews: [
         {
             type: Schema.Types.ObjectId,  

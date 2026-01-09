@@ -1,27 +1,58 @@
 const Listing= require("../models/listing.js");
+const NodeGeocoder = require("node-geocoder");
+
+const options = {
+    provider: "openstreetmap"
+};
+const geocoder = NodeGeocoder(options);
+
 
 module.exports.index= async (req,res)=>{
     let allListings= await Listing.find();
     res.render("./listings/index.ejs", {allListings});
 };
 
+
+
+
 module.exports.renderNewForm= (req,res)=>{
     res.render("./listings/new.ejs");
 };
+
+
+
 
 module.exports.createListing= async (req,res,next)=>{
     
     let url=req.file.path;
     let filename=req.file.filename;
-
     const newListing= new Listing(req.body.listing);
     newListing.owner=req.user._id;
     newListing.image={url,filename};   
+    
+    // Geocode the location to get coordinates
+    try {
+        if(newListing.location) {
+            const results = await geocoder.geocode(newListing.location);
+            if(results && results.length > 0) {
+                const result = results[0];
+                newListing.coordinates = {
+                    latitude: parseFloat(result.latitude),
+                    longitude: parseFloat(result.longitude)
+                };
+            }
+        }
+    } catch (error) {
+        console.log("⚠ Geocoding error:", error.message);
+    }
     
     await newListing.save();
     req.session.flash={success: "New Listing Created!"};
     res.redirect("/listings");
 };
+
+
+
 
 module.exports.renderEditForm= async (req,res,next)=>{
     
@@ -38,10 +69,30 @@ module.exports.renderEditForm= async (req,res,next)=>{
 
 };
 
+
+
+
 module.exports.editListing=async (req,res)=>{
     let {id}=req.params;
 
     let listing= await Listing.findByIdAndUpdate(id, {...req.body.listing});
+
+    if(req.body.listing.location !==listing.location){
+    try {
+        if(req.body.listing.location) {
+            const results = await geocoder.geocode(req.body.listing.location);
+            if(results && results.length > 0) {
+                const result = results[0];
+                listing.coordinates = {
+                    latitude: parseFloat(result.latitude),
+                    longitude: parseFloat(result.longitude)
+                };
+            } 
+        }
+    } catch (error) {
+        console.log("⚠ Geocoding error:", error.message);
+    }
+    }
 
     // update only when image is edited
     if (typeof req.file !=="undefined") {
@@ -51,9 +102,12 @@ module.exports.editListing=async (req,res)=>{
 
         await listing.save();
     }
+    await listing.save();
     req.session.flash={success: "Listing edited!"};
     res.redirect(`/listings/${id}`);
 };
+
+
 
 module.exports.deleteListing= async (req,res)=>{
     let {id}= req.params;
@@ -61,6 +115,7 @@ module.exports.deleteListing= async (req,res)=>{
     req.session.flash={success: "Listing Deleted!"};
     res.redirect("/listings");
 };
+
 
 
 module.exports.showListing= async(req,res)=>{

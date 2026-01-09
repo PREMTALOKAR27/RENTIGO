@@ -204,3 +204,8 @@ body{
      display: flex;
      align-items: center;
  }
+
+   /* map */
+ #map {
+     height: 400px;
+ }
