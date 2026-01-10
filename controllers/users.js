@@ -13,7 +13,7 @@ module.exports.signup=async (req,res)=>{
 
         req.logIn(registerUser, (err)=>{
           req.session.flash={
-            success: "Welcome to wanderlust!"
+            success: "Welcome to Rentigo!"
           };
           res.redirect("/listings");   
         })
@@ -47,7 +47,7 @@ module.exports.login= (req, res,next) => {
       if (err) return next(err);
 
       req.session.flash={
-      success:"welcome back to wanderlust !"
+      success:"welcome back to Rentigo !"
       }
 
       let redirectUrl= res.locals.redirectUrl || "/listings";

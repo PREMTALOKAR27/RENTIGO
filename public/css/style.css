@@ -9,7 +9,10 @@ body{
     flex: 1;
 }
 
-
+ /* logo */
+ .logo{
+    height: 50px;
+ }
 
 
 /*Navbar */

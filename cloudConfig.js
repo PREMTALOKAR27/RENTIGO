@@ -12,7 +12,7 @@ clodinary.config({
 const storage = new CloudinaryStorage({
     cloudinary: clodinary,
     params: {
-        folder: 'wanderlust-DEV',
+        folder: 'Rentigo',
         allowformat: ['png','jpg','jpeg']
     }
 });
