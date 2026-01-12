@@ -53,7 +53,6 @@ module.exports.createBooking=async (req,res)=>{
 module.exports.renderMyBooking=async (req,res)=>{
 
     const bookings= await Booking.find({user:req.user._id}).populate("listing");
-    console.log(bookings);
     res.render("booking/userBooking.ejs",{bookings});
 
 };

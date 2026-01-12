@@ -30,7 +30,7 @@
                             </span>
                     <form class="d-flex gap-2 mt-3" action="/ownerbookings/<%= booking._id %>" method="post">
                         <select class="form-select  w-auto" name="status">
-                            <option value="" disabled>status</option>
+                            <option selected disabled>status</option>
                             <option value="pending">Pending</option>
                             <option value="confirmed">Confirmed</option>
                             <option value="cancelled">Cancelled</option>
