@@ -8,11 +8,14 @@ const geocoder = NodeGeocoder(options);
 
 
 module.exports.index= async (req,res)=>{
-    const search= req.query.search;
-    const filter=req.query.priceFilter;
+    const { search, priceFilter, category } = req.query;
     
     let query={};
     let sortOption={};
+
+    if (category && category.trim() !== "") {
+        query.category = category;
+    }
 
     //search logic
     if(search && search.trim() !== ""){
@@ -21,15 +24,15 @@ module.exports.index= async (req,res)=>{
                 {title: {$regex: search, $options: "i"}},
                 {location:{$regex: search, $options: "i"}},
                 {country: {$regex: search, $options: "i"}}
-            ]
+            ],
         };
     }
 
     //price sort logic
-    if(filter== "lth"){
+    if(priceFilter== "lth"){
         sortOption= {price:1};
     }
-    else if(filter=="htl"){
+    else if(priceFilter=="htl"){
         sortOption={price: -1};
     }
     else{

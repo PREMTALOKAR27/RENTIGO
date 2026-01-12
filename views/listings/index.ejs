@@ -2,44 +2,54 @@
 
 <div id="filters">
     <div class="filter">
-        <div><i class="fa-solid fa-fire"></i></div>
-        <p>Trending</p>
+        <a href="/listings?category=Trdnding" class="category">
+        <div><i class="fa-solid fa-fire" ></i></div>
+        <p>Trending</p></a>
     </div>
     <div class="filter">
+        <a href="/listings?category=Rooms" class="category">
         <div><i class="fa-solid fa-bed"></i></div>
-        <p>Rooms</p>
+        <p>Rooms</p></a>
     </div>
     <div class="filter">
+        <a href="/listings?category=Iconic Cities" class="category">
         <div><i class="fa-solid fa-mountain-city"></i></div>
-        <p>Iconic Cities</p>
+        <p>Iconic Cities</p></a>
     </div>
     <div class="filter">
+        <a href="/listings?category=Mountains" class="category">
         <div><i class="fa-solid fa-mountain"></i></div>
-        <p>Mountains</p>
+        <p>Mountains</p></a>
     </div>
     <div class="filter">
+        <a href="/listings?category=Camping" class="category">
         <div><i class="fa-solid fa-campground"></i></div>
-        <p>Camping</p>
+        <p>Camping</p></a>
     </div>
     <div class="filter">
+        <a href="/listings?category=Farms" class="category">
         <div><i class="fa-solid fa-cow"></i></div>
-        <p>Farms</p>
+        <p>Farms</p></a>
     </div>
     <div class="filter">
+        <a href="/listings?category=Castles" class="category">
         <div><i class="fa-brands fa-fort-awesome"></i></div>
-        <p>Castles</p>
+        <p>Castles</p></a>
     </div>
     <div class="filter">
+        <a href="/listings?category=Arctic" class="category">
         <div><i class="fa-solid fa-snowflake"></i></div>
-        <p>Arctic</p>
+        <p>Arctic</p></a>
     </div>
      <div class="filter">
+        <a href="/listings?category=Domes" class="category">
         <div><i class="fa-solid fa-igloo"></i></div>
-        <p>Domes</p>
+        <p>Domes</p></a>
     </div>
     <div class="filter">
+        <a href="/listings?category=Boats" class="category">
         <div><i class="fa-solid fa-ship"></i></div>
-        <p>Boats</p>
+        <p>Boats</p></a>
     </div>
 
     <div class="price-filter">
@@ -73,7 +83,6 @@
                         <b><%= listing.title %> </b>
                         <br>
                         ₹ <%= listing.price.toLocaleString("en-IN") %> / night
-                        <i class="tax-info">&nbsp;&nbsp; +18% GST</i> 
                     </p>
                 </div>
             </div>

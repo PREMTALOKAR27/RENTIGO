@@ -10,6 +10,6 @@ router.delete("/mybookings/:id",isLoggedIn, wrapAsync(bookingsController.deleteM
 
 router.get("/ownerbookings",isLoggedIn, wrapAsync(bookingsController.renderOwnerBooking));// show ower bookings (role = hotel-owner)
 
-router.post("/ownerbookings/:id", isLoggedIn,isOwner, wrapAsync(bookingsController.changeOwnerBookingStatus));//change owner booking status (role= hotel-owner)
+router.post("/ownerbookings/:id", isLoggedIn, wrapAsync(bookingsController.changeOwnerBookingStatus));//change owner booking status (role= hotel-owner)
 
 module.exports=router;

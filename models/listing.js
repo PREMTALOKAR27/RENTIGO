@@ -36,6 +36,24 @@ const listingSchema= new Schema({
         longitude: Number
     },
 
+    category: {
+        type: String,
+        enum: [
+            "Trending",
+            "Rooms",
+            "Iconic Cities",
+            "Mountains",
+            "Camping",
+            "Farms",
+            "Castles",
+            "Arctic",
+            "Domes",
+            "Boats"
+        ],
+        required: true
+    },
+
+
     reviews: [
         {
             type: Schema.Types.ObjectId,  

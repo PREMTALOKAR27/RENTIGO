@@ -7,7 +7,21 @@ const listingSchema= Joi.object({
         location: Joi.string().required(),
         country: Joi.string().required(),
         price: Joi.number().required().min(0),
-        image: Joi.string().allow("",null)
+        image: Joi.string().allow("",null),
+        category: Joi.string()
+      .valid(
+        "Trending",
+        "Rooms",
+        "Iconic Cities",
+        "Mountains",
+        "Camping",
+        "Farms",
+        "Castles",
+        "Arctic",
+        "Domes",
+        "Boats"
+      )
+      .required(),
     }).required()
 });
 
@@ -17,6 +31,7 @@ const reviewSchema= Joi.object({
         comment: Joi.string().required()
     }).required()
 });
+
 
 module.exports = {
     listingSchema,
