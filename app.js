@@ -15,11 +15,13 @@ const LocalStrategy= require("passport-local");
 const User= require("./models/user.js");
 
 
-
 const listingsRouter= require("./routes/listing.js");
 const reviewsRouter= require("./routes/review.js");
 const userRouter= require("./routes/user.js");
 const legalRouter=require("./routes/legal.js");
+const bookingRouter= require("./routes/bookings.js");
+
+
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname,"views"));
@@ -73,8 +75,9 @@ app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewsRouter);
 app.use("/", userRouter);
 app.use("/",legalRouter);
+app.use("/",bookingRouter);
 
-
+ 
 // handle all unmatch route 
 app.use((req, res, next) => {
     next(new ExpressError(404, "Page Not Found"));

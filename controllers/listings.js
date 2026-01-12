@@ -8,10 +8,37 @@ const geocoder = NodeGeocoder(options);
 
 
 module.exports.index= async (req,res)=>{
-    let allListings= await Listing.find();
+    const search= req.query.search;
+    const filter=req.query.priceFilter;
+    
+    let query={};
+    let sortOption={};
+
+    //search logic
+    if(search && search.trim() !== ""){
+        query={
+            $or:[
+                {title: {$regex: search, $options: "i"}},
+                {location:{$regex: search, $options: "i"}},
+                {country: {$regex: search, $options: "i"}}
+            ]
+        };
+    }
+
+    //price sort logic
+    if(filter== "lth"){
+        sortOption= {price:1};
+    }
+    else if(filter=="htl"){
+        sortOption={price: -1};
+    }
+    else{
+        sortOption={};
+    }
+    
+    const allListings= await Listing.find(query).sort(sortOption);
     res.render("./listings/index.ejs", {allListings});
 };
-
 
 
 
@@ -130,4 +157,9 @@ module.exports.showListing= async(req,res)=>{
         return res.redirect("/listings");
     }
     res.render("./listings/show.ejs", {listing});
+};
+
+module.exports.showMyListings=async(req,res)=>{
+  let allListings= await Listing.find({owner: req.user._id});
+  res.render("listings/myListings.ejs",{allListings});
 };

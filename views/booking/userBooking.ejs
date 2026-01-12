@@ -1,0 +1,65 @@
+<% layout("/layouts/boilerplate") %>
+
+<h2 class="mb-4">My Bookings</h2>
+
+<% if (bookings.length === 0) { %>
+    <p>You have no bookings yet.</p>
+<% } %>
+
+<div class="row g-3">
+    <% bookings.forEach(booking => { %>
+        <div class="col-12 col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body d-flex flex-column flex-md-row gap-3 p-3">
+
+                    <div class="flex-grow-1">
+                        <h5 class="card-header text-center mb-2">
+                            <%= booking.listing.title %>
+                        </h5>
+
+                        <p class="mb-1"><strong>Location:</strong> <%= booking.listing.location %></p>
+                        <p class="mb-1"><strong>Check-in:</strong> <%= booking.checkIn.toDateString() %></p>
+                        <p class="mb-1"><strong>Check-out:</strong> <%= booking.checkOut.toDateString() %></p>
+
+                        <p class="mb-2">
+                            <strong>Status:</strong>
+                            <span class="badge 
+                                <%= booking.status === 'confirmed' ? 'bg-success' :
+                                    booking.status === 'cancelled' ? 'bg-danger' :
+                                    booking.status === "pending" ? 'bg-secondary' :
+                                    'bg-warning text-dark' %>">
+                                <%= booking.status %>
+                            </span>
+                        </p>
+
+                        <% if (booking.status === "pending") { %>
+                            <form action="/mybookings/<%= booking._id %>" method="POST" class="d-flex gap-2">
+                                <button class="btn btn-outline-danger btn-sm">
+                                    Cancel Booking
+                                </button>
+                            </form>
+                        <% } %>
+                        <% if (booking.status === "cancelled") { %>
+                            <form action="/mybookings/<%= booking._id %>?_method=DELETE" method="POST" class="d-flex gap-2">
+                                <button class="btn btn-outline-danger btn-sm">
+                                    Remove Booking
+                                </button>
+                            </form>
+                        <% } %>
+                    </div>
+
+
+                    <div class="flex-shrink-0" style="width:160px; height:120px;">
+                        <img 
+                            src="<%= booking.listing.image.url %>" 
+                            alt="listing image"
+                            class="img-fluid rounded"
+                            style="width:100%; height:100%; object-fit:cover;"
+                        >
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    <% }) %>
+</div>

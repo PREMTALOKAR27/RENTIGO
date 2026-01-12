@@ -19,15 +19,23 @@
    </div>   
 
    <% if(currUser && currUser._id.equals(listing.owner._id)) {%>
-   <div class="btns">
-      <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark col-1 offset-3 edit-btn"> Edit</a>
-
+   <div class="btns col-6 offset-3" >
+         <form method="get" action="/listings/<%= listing._id %>/edit">
+         <button class="btn btn-outline-danger">Edit</button>
+      </form>
       <form method="post" action="/listings/<%= listing._id %>?_method=DELETE">
-         <button class="btn btn-dark offset-5">Delete</button>
+         <button class="btn btn-outline-danger">Delete</button>
       </form>
    </div>
    <% } %>
 
+   <% if(currUser && currUser.role==="guest") {%>
+   <div class="btns col-6 offset-5">
+      <form method="get" action="/listings/<%= listing._id %>/book">
+         <button class="btn btn-outline-danger ">Book</button>
+      </form>
+   </div>
+   <% } %>
 
    <div class="col-6 offset-3 mt-3 mb-3"> 
       <% if(currUser ) {%>

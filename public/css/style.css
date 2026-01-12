@@ -142,10 +142,6 @@ body{
 
 
 /* Edit page */
-.edit-btn{
-    background-color: #fe424d !important;
-    border: none !important;
-}
 
 .btn-div-edit, .edit-heading{
     display: flex !important;
@@ -157,11 +153,12 @@ body{
 /* Show page */
 
 .show-img{
-    height: 30vh !important;
+     height: 40vh !important; 
 }
 
 .btns{
     display: flex;
+    justify-content: space-between;
 }
 
 .show-card{
@@ -169,7 +166,6 @@ body{
     padding-left: 0 !important;
     padding-right: 0 !important;
 }
-
 
 
 /* index page  */
@@ -200,12 +196,9 @@ body{
      display: none;
  }
 
- .tax-toggle {
-     border: 1px solid black;
-     border-radius: 1rem;
-     height: 2.5rem;
-     padding: 1rem;
-     margin-left: 2rem;
+ .price-filter {
+    width: 200px;
+     margin-left: 5rem;
      display: flex;
      align-items: center;
  }

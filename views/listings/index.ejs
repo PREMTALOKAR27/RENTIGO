@@ -42,12 +42,23 @@
         <p>Boats</p>
     </div>
 
-    <div class="tax-toggle">
-        <div class="form-check form-switch form-check-reverse">
-  <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
-  <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
-</div>
+    <div class="price-filter">
+        <form action="/listings" method="get">
+            <select class="form-select" id="price-filter" name="priceFilter" onchange="this.form.submit()">
+                <option selected disabled>Sort by Price</option>
+                <option value="random">Random</option>
+                <option value="lth">Low to high</option>
+                <option value="htl">High to low</option>
+            </select>            
+        </form>
+
     </div>
+    <% if(currUser && currUser.role === "hotel-owner"){ %>
+    <div class="myListings">
+        <a href="/listings/mylistings" class="btn btn-light">My Listings</a>
+        
+    </div>
+    <% } %>
 </div>
 
 <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
@@ -69,18 +80,3 @@
         </a>
     <% } %>
 </div>
-   
-<script>
-    let taxSwitch = document.getElementById("switchCheckDefault");
-    taxSwitch.addEventListener("click", ()=>{
-    let taxInfo= document.getElementsByClassName("tax-info");
-    for(let info of taxInfo){
-        if(info.style.display != "inline"){
-            info.style.display = "inline";
-        }
-        else{
-            info.style.display= "none";
-        }
-    }
-    })
-</script>

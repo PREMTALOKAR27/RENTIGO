@@ -7,8 +7,8 @@ module.exports.renderSignupForm= (req,res)=>{
 
 module.exports.signup=async (req,res)=>{
     try{
-        let {username,email,password}= req.body;
-        const newUser={username,email};
+        let {username,email,role,password}= req.body;
+        const newUser={username,email,role};
         const registerUser=await User.register(newUser,password);
 
         req.logIn(registerUser, (err)=>{

@@ -1,0 +1,62 @@
+<% layout("/layouts/boilerplate") %>
+<div class="row mt-3">
+  <div class="col-6 offset-3">
+    <div class="card show-card">
+      <h5 class="card-title"><%= listing.title %></h5>
+      <img src="<%- listing.image.url %>" class="card-img-top show-img" alt="listing_image">
+      <div class="card-body">
+        <p class="card-text"><%= listing.location %></p>
+        <p class="card-text"><%= listing.price %> /night</p>
+      </div>
+    </div> 
+    <hr>
+    <div class="booking-form">
+      <form method="post" action="/listings/<%=listing._id %>/book" class="needs-validation" novalidate>
+        <div class="mb-3">
+            <label for="checkIn" class="form-label">Check-In</label>
+            <input type="date" class="form-control" id="checkIn" name="checkIn" required>
+        </div>
+        <div class="mb-3">
+          <label for="check-Out" class="form-label">Check-Out</label>
+          <input type="date" class="form-control" id="checkOut" name="checkOut" required>
+        </div>
+        <div class="mb-3">
+          <p>Total Price: ₹ <strong><span id="total">0</span></strong> /-</p>
+        </div>
+        <div class="col-5 offset-5 mb-3">
+          <button type="submit" class="btn btn-outline-secondary">Book</button>
+        </div>
+        
+      </form>                        
+    </div>
+    
+  </div>
+</div>
+        
+
+<script>
+  const pricePerNight =<%=listing.price%>;
+
+  const checkIn = document.querySelector("input[name='checkIn']");
+  const checkOut = document.querySelector("input[name='checkOut']");
+  const totalEl = document.getElementById("total");
+
+  function calculateTotal() {
+    if (checkIn.value && checkOut.value) {
+      const start = new Date(checkIn.value);
+      const end = new Date(checkOut.value);
+
+      const days =
+        (end - start) / (1000 * 60 * 60 * 24);
+
+      if (days > 0) {
+        totalEl.innerText = days * pricePerNight;
+      } else {
+        totalEl.innerText = 0;
+      }
+    }
+  }
+
+  checkIn.addEventListener("change", calculateTotal);
+  checkOut.addEventListener("change", calculateTotal);
+</script>
