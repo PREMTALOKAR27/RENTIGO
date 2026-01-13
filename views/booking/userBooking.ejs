@@ -1,12 +1,12 @@
 <% layout("/layouts/boilerplate") %>
 
-<h2 class="mb-4">My Bookings</h2>
+<h2 class="mb-4 mt-2">My Bookings</h2>
 
 <% if (bookings.length === 0) { %>
     <p>You have no bookings yet.</p>
 <% } %>
 
-<div class="row g-3">
+<div class="row g-3 mb-3">
     <% bookings.forEach(booking => { %>
         <div class="col-12 col-md-6">
             <div class="card shadow-sm h-100">

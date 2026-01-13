@@ -1,11 +1,11 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="row">
-   <div class="col-6 offset-3 mt-3 show-heading">
+<div class="row ms-1 me-1">
+   <div class="col-md-7 offset-md-2 mt-3 show-heading">
       <h3><%= listing.title %></h3>
    </div>
 
-   <div class="card col-6 offset-3 show-card">
+   <div class="card col-md-7 offset-md-2 show-card">
       <img src="<%=listing.image.url %>" class="card-img-top show-img" alt="listing_image">
       <div class="card-body">
          <p class="card-text">
@@ -19,7 +19,7 @@
    </div>   
 
    <% if(currUser && currUser._id.equals(listing.owner._id)) {%>
-   <div class="btns col-6 offset-3" >
+   <div class="btns col-7 offset-2 btns-center" >
          <form method="get" action="/listings/<%= listing._id %>/edit">
          <button class="btn btn-outline-danger">Edit</button>
       </form>
@@ -30,14 +30,14 @@
    <% } %>
 
    <% if(currUser && currUser.role==="guest") {%>
-   <div class="btns col-6 offset-5">
+   <div class="btns offset-5">
       <form method="get" action="/listings/<%= listing._id %>/book">
          <button class="btn btn-outline-danger ">Book</button>
       </form>
    </div>
    <% } %>
 
-   <div class="col-6 offset-3 mt-3 mb-3"> 
+   <div class="col-md-7 offset-md-2 mt-3 mb-3"> 
       <% if(currUser && !currUser._id.equals(listing.owner._id)) {%>
       <hr>
       <h3>Leave A Review</h3>
@@ -70,7 +70,7 @@
             </div>
             
             <br>
-            <button class="btn btn-outline-dark offset-4">Submit</button>
+            <button class="btn btn-outline-dark offset-5">Submit</button>
          </div>
       </form>
       <% } %>      
@@ -80,7 +80,7 @@
       <p><b>All Reviews</b></p>
       <div class="row">
          <% for(review of listing.reviews) {%>
-         <div class="card col-5 ms-3 mb-3">
+         <div class="card col-md-5 ms-3 mb-3">
             <div class="card-body">
                <h5 class="card-title">@<%= review.author.username %></h5>
                <p class="starability-result card-text" data-rating="<%= review.rating %>"></p>
@@ -97,7 +97,9 @@
       </div>
       <% } %>
    </div>
-   <div id="map" class="col-6 offset-3" data-title="<%=listing.title%>" data-latitude="<%= listing.coordinates?.latitude ||20.9333%>" data-longitude="<%= listing.coordinates?.longitude || 77.7500%>"></div>
+   <div class="col-md-7 offset-md-2 mb-3">
+      <p><b>Where you’ll be</b></p>
+   <div id="map"  data-title="<%=listing.title%>" data-latitude="<%= listing.coordinates?.latitude ||20.9333%>" data-longitude="<%= listing.coordinates?.longitude || 77.7500%>"></div>
+   </div>
+   
 </div>
-
-

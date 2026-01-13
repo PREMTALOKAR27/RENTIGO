@@ -156,9 +156,9 @@ body{
      height: 40vh !important; 
 }
 
-.btns{
+.btns-center{
     display: flex;
-    justify-content: space-between;
+    justify-content: space-evenly;
 }
 
 .show-card{
