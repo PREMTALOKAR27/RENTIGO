@@ -1,5 +1,5 @@
 <% layout("/layouts/boilerplate") %>
-
+<div class="d-flex align-items-center gap-3">
 <div id="filters">
     <div class="filter">
         <a href="/listings?category=Trdnding" class="category">
@@ -51,25 +51,23 @@
         <div><i class="fa-solid fa-ship"></i></div>
         <p>Boats</p></a>
     </div>
-
-    <div class="price-filter">
-        <form action="/listings" method="get">
-            <select class="form-select" id="price-filter" name="priceFilter" onchange="this.form.submit()">
-                <option selected disabled>Sort by Price</option>
-                <option value="random">Random</option>
-                <option value="lth">Low to high</option>
-                <option value="htl">High to low</option>
-            </select>            
-        </form>
-
-    </div>
-    <% if(currUser && currUser.role === "hotel-owner"){ %>
-    <div class="myListings">
-        <a href="/listings/mylistings" class="btn btn-light">My Listings</a>
-        
-    </div>
-    <% } %>
 </div>
+<div class="ms-auto d-flex gap-2 flex-shrink-0">
+            <form action="/listings" method="get">
+                <select class="form-select" id="price-filter" name="priceFilter" onchange="this.form.submit()">
+                    <option selected disabled>Sort by Price</option>
+                    <option value="random">Random</option>
+                    <option value="lth">Low to high</option>
+                    <option value="htl">High to low</option>
+                </select>            
+            </form>
+
+        <% if(currUser && currUser.role === "hotel-owner"){ %>
+            <a href="/listings/mylistings" class="btn btn-light btn-sm">My Listings</a>
+        <% } %>
+</div>
+</div>
+
 
 <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
      <% for(let listing of allListings){ %>

@@ -171,9 +171,17 @@ body{
 /* index page  */
 
  #filters {
-     display: flex;
-     display: wrap;
-     align-items: center;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+ }
+ #filters::-webkit-scrollbar {
+     display: none;
  }
 
  .filter {
