@@ -45,7 +45,7 @@ async function main(){
 const store = MongoStore.create({
   mongoUrl: dbUrl,
   crypto: {
-    secret: "mysupersecret",
+    secret: process.env.SECRET,
   },
   touchAfter: 24 * 3600, // reset session after 24 hr (sec)
 });
@@ -56,7 +56,7 @@ store.on("error", (err)=>{
 
 const sessionOptions= {
     store,
-    secret: "mysupersecret",
+    secret: process.env.SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
