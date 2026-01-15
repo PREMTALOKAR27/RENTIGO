@@ -10,6 +10,7 @@ const methodOverride=require("method-override");
 const ejsMate= require("ejs-mate");
 const ExpressError=require("./utils/ExpressError.js");
 const session= require('express-session');
+const MongoStore= require("connect-mongo").default;
 const passport= require("passport");
 const LocalStrategy= require("passport-local");
 const User= require("./models/user.js");
@@ -41,12 +42,23 @@ async function main(){
     await mongoose.connect(dbUrl);
 }
 
+const store = MongoStore.create({
+  mongoUrl: dbUrl,
+  crypto: {
+    secret: "mysupersecret",
+  },
+  touchAfter: 24 * 3600, // reset session after 24 hr (sec)
+});
 
+store.on("error", (err)=>{
+    console.log("ERROR in MONGO SESSION STORE", err);
+});
 
 const sessionOptions= {
+    store,
     secret: "mysupersecret",
     resave: false,
-    saveUninitialized: true,
+    saveUninitialized: false,
     cookie: {
         expires: Date.now() + 7 * 24  * 60 * 60 * 1000,
         //                  days,hr, min , sec , milisec = it is stored for 7 days
@@ -62,7 +74,6 @@ app.use(passport.session());
 passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
-
 
 app.use((req,res,next)=>{
     res.locals.flash = req.session.flash || {};
