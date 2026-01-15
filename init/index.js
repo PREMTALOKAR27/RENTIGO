@@ -156,6 +156,12 @@ const cities = [
 // -------------------- HELPERS --------------------
 const randomItem = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const randomPrice = () => Math.floor(Math.random() * 13000) + 3000;
+const randomFutureDate = (daysAhead = 30) => {
+  const date = new Date();
+  date.setDate(date.getDate() + Math.floor(Math.random() * daysAhead));
+  return date;
+};
+
 
 // -------------------- SEED --------------------
 async function seedDB() {
@@ -210,6 +216,28 @@ async function seedDB() {
 
       listing.reviews.push(review1._id, review2._id);
       await listing.save();
+
+      /* ---------------- BOOKINGS (4 PER LISTING) ---------------- */
+      /* ---------------- BOOKINGS (4 PER LISTING) ---------------- */
+      for (let b = 0; b < 2; b++) {
+        const checkIn = randomFutureDate(60);
+        const checkOut = new Date(checkIn);
+        checkOut.setDate(checkIn.getDate() + Math.floor(Math.random() * 5) + 1);
+
+        const nights = Math.max(
+          1,
+          Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24))
+        );
+
+        await Booking.create({
+          listing: listing._id,
+          user: guest._id,
+          checkIn,
+          checkOut,
+          totalPrice: listing.price * nights,
+          status: randomItem(["confirmed", "pending", "cancelled"]),
+        });
+      }
     }
   }
 
