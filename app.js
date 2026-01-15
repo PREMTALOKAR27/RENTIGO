@@ -30,6 +30,7 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
+const dbUrl= process.env.ATLASDB_URL;
 
 // create connection with mongodb
 const mongoose= require("mongoose");
@@ -37,7 +38,7 @@ main().then(()=>{console.log("connected successfuly")})
 .catch((err)=> console.log(err));
 
 async function main(){
-    await mongoose.connect("mongodb://127.0.0.1:27017/wanderlust");
+    await mongoose.connect(dbUrl);
 }
 
 
