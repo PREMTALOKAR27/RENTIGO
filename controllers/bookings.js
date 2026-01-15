@@ -79,6 +79,8 @@ module.exports.renderOwnerBooking=async (req,res)=>{
         match: { owner: ownerId }
     })
     .populate("user");
+
+    bookings = bookings.filter((b) => b.listing !== null);
     res.render("booking/owerBooking.ejs",{bookings});
 };
 
