@@ -42,11 +42,11 @@ const categoryImages = {
   ],
 
   Rooms: [
-    "https://images.unsplash.com/photo-1505691938895-1758d7feb511", // bedroom
-    "https://images.unsplash.com/photo-1590490360182-c33d57733427", // modern room
-    "https://images.unsplash.com/photo-1618220179428-22790b461013", // king size bed
-    "https://images.unsplash.com/photo-1554995207-c18c203602cb", // suite
-    "https://images.unsplash.com/photo-1618773928121-c32242e63f39", // hotel interior
+    "https://res.cloudinary.com/djqhdja3b/image/upload/v1768582132/visualsofdana-T5pL6ciEn-I-unsplash_zeh9mt.jpg", // bedroom
+    "https://res.cloudinary.com/djqhdja3b/image/upload/v1768582118/vojtech-bruzek-Yrxr3bsPdS0-unsplash_sowdag.jpg", // modern room
+    "https://res.cloudinary.com/djqhdja3b/image/upload/v1768582115/sasha-kaunas-67-sOi7mVIk-unsplash_vo60hv.jpg", // king size bed
+    "https://res.cloudinary.com/djqhdja3b/image/upload/v1768582095/maheen-muhammed-rXshAn5b3Uk-unsplash_ltmvnb.jpg", // suite
+    "https://res.cloudinary.com/djqhdja3b/image/upload/v1768581995/sreesanth-p-NHVI1dkl6WU-unsplash_kzpo3o.jpg", // hotel interior
   ],
 
   "Iconic Cities": [
@@ -162,6 +162,14 @@ const randomFutureDate = (daysAhead = 30) => {
   return date;
 };
 
+const getPublicIdFromUrl = (url) => {
+  const parts = url.split("/");
+  const uploadIndex = parts.findIndex((part) => part === "upload");
+  let publicId = parts.slice(uploadIndex + 1).join("/");
+  publicId = publicId.replace(/^v\d+\//, "").replace(/\.[^/.]+$/, "");
+  return publicId;
+};
+
 
 // -------------------- SEED --------------------
 async function seedDB() {
@@ -183,12 +191,13 @@ async function seedDB() {
       const title = `${randomItem(hotelPrefixes)} ${randomItem(
         hotelSuffixes
       )}, ${city.name}`;
-
+      const imageUrl = categoryImages[category][i];
+      const publicId = getPublicIdFromUrl(imageUrl);
       const listing = await Listing.create({
         title,
         description: `Experience a luxurious stay at ${title} with premium amenities, elegant interiors, and exceptional hospitality.`,
         image: {
-          filename: `${category}-${i}`,
+          filename: publicId,
           url: categoryImages[category][i],
         },
         price: randomPrice(),
