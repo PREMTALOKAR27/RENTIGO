@@ -2,6 +2,7 @@ const mongoose= require("mongoose");
 const Schema=mongoose.Schema;
 const Review= require("./review.js");
 const Booking = require("./booking.js");
+const User= require("./user.js");
 
 
 const listingSchema= new Schema({

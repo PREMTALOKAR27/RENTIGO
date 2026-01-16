@@ -45,16 +45,16 @@
                 <label for="category" class="form-label">Category</label>
                 <select class="form-select" name="listing[category]" value="<%=listing.category %>">
                     <option selected disabled>Select Category</option>
-                    <option>Trending</option>
-                    <option>Rooms</option>
-                    <option>Iconic Cities</option>
-                    <option>Mountains</option>
-                    <option>Camping</option>
-                    <option>Farms</option>
-                    <option>Castles</option>
-                    <option>Arctic</option>
-                    <option>Domes</option>
-                    <option>Boats</option>
+                    <option <%= listing.category === "Trending" ? "selected" : "" %>>Trending</option>
+                    <option <%= listing.category === "Rooms" ? "selected" : "" %>>Rooms</option>
+                    <option <%= listing.category === "Iconic Cities" ? "selected" : "" %>>Iconic Cities</option>
+                    <option <%= listing.category === "Mountains" ? "selected" : "" %>>Mountains</option>
+                    <option <%= listing.category === "Camping" ? "selected" : "" %>>Camping</option>
+                    <option <%= listing.category === "Farms" ? "selected" : "" %>>Farms</option>
+                    <option <%= listing.category === "Castles" ? "selected" : "" %>>Castles</option>
+                    <option <%= listing.category === "Arctic" ? "selected" : "" %>>Arctic</option>
+                    <option <%= listing.category === "Domes" ? "selected" : "" %>>Domes</option>
+                    <option <%= listing.category === "Boats" ? "selected" : "" %>>Boats</option>
                 </select>
             </div>
 
