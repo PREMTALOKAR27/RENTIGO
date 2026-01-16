@@ -2,7 +2,8 @@ const Listing= require("../models/listing.js");
 const NodeGeocoder = require("node-geocoder");
 
 const options = {
-    provider: "openstreetmap"
+  provider: "opencage",
+  apiKey: process.env.OPENCAGE_API_KEY,
 };
 const geocoder = NodeGeocoder(options);
 
