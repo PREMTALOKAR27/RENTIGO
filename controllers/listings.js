@@ -1,5 +1,6 @@
 const Listing= require("../models/listing.js");
 const NodeGeocoder = require("node-geocoder");
+const clodinary= require("cloudinary").v2;
 
 const options = {
   provider: "opencage",
@@ -142,6 +143,10 @@ module.exports.editListing=async (req,res)=>{
 
 module.exports.deleteListing= async (req,res)=>{
     let {id}= req.params;
+    let listing= await Listing.findById(id);
+    if (listing.image && listing.image.filename) {
+        await clodinary.uploader.destroy(listing.image.filename);
+    }
     await Listing.findByIdAndDelete(id);
     req.session.flash={success: "Listing Deleted!"};
     res.redirect("/listings");
