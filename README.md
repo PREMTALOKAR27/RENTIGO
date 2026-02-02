@@ -1,4 +1,4 @@
-# Rentigo - Property Rental Platform
+# Rentigo - Hotel & Property Rental Management Web Application
 
 A full-stack web application for property rental management built with **Node.js**, **Express**, **MongoDB**, and **EJS**. Rentigo allows users to browse properties, make bookings, and manage listings with features for both guests and hotel owners.
 
