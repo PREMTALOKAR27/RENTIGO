@@ -9,7 +9,9 @@
       <img src="<%=listing.image.url %>" class="card-img-top show-img" alt="listing_image">
       <div class="card-body">
          <p class="card-text">
+         <% if (listing.owner) { %>
             <p><i><%= listing.owner.username %></i></p>
+         <% } %>
             <p><%= listing.description %></p>
             <p>₹ <%= listing.price.toLocaleString("en-IN") %></p>
             <p><%= listing.location %></p>
@@ -18,7 +20,7 @@
       </div>
    </div>   
 
-   <% if(currUser && currUser._id.equals(listing.owner._id)) {%>
+   <% if(currUser && listing.owner && currUser._id.equals(listing.owner._id)) {%>
    <div class="btns col-7 offset-2 btns-center" >
          <form method="get" action="/listings/<%= listing._id %>/edit">
          <button class="btn btn-outline-danger">Edit</button>
@@ -38,7 +40,7 @@
    <% } %>
 
    <div class="col-md-7 offset-md-2 mt-3 mb-3"> 
-      <% if(currUser && !currUser._id.equals(listing.owner._id)) {%>
+      <% if(currUser && (!listing.owner || !currUser._id.equals(listing.owner._id))) {%>
       <hr>
       <h3>Leave A Review</h3>
       <form method="post" action="/listings/<%= listing._id %>/reviews" class="needs-validation" novalidate>
